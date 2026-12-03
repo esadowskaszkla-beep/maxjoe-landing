@@ -149,6 +149,7 @@ header.site{background:#fff;position:relative;z-index:20}
 .card .img img{width:100%;aspect-ratio:2/1;object-fit:contain}
 .card h3{font-size:19px;font-weight:700}
 .card .clr{font-size:15px;font-weight:600;color:var(--muted);margin-top:2px}
+.hl{background:var(--tint);border-radius:6px;font-size:13px;font-weight:700;padding:5px 8px;align-self:flex-start;margin-bottom:10px}
 .price-note{display:block;font-size:12px;color:var(--muted);margin-top:8px}
 .specs{font-size:14px;color:var(--muted);margin:6px 0 10px}
 .buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px}
@@ -367,11 +368,12 @@ function render(){
   const list = MODELS.filter(m => (state.mat==="all"||m.mat===state.mat) && (state.size==="all"||String(m.lens)===state.size));
   grid.innerHTML = list.map(m => `
     <article class="card">
-      <div class="labels">${m.hl ? `<span class="lbl lbl-size">${m.hl}</span>` : ""}</div>
+      <div class="labels"><span class="lbl lbl-size">Duży rozmiar</span></div>
       <a class="img" href="${m.url}"><img loading="lazy" src="${IMG(m.id)}" alt="Oprawki Max&amp;Joe ${m.name} ${m.color}, kolor ${m.colorName}"></a>
       <h3>Max&amp;Joe ${m.name}</h3>
       <div class="clr">${m.colorName}</div>
       <div class="specs">Szkło ${m.lens} mm · mostek ${m.bridge} mm<br>Zausznik ${m.temple} mm · ${m.mat}</div>
+      ${m.hl ? `<span class="hl">${m.hl}</span>` : ""}
       <div class="buy">
         <span class="price">89,70 zł</span>
         <a class="btn btn-primary" href="${m.url}">Zobacz model</a>
