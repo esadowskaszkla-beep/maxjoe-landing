@@ -148,13 +148,13 @@ header.site{background:#fff;position:relative;z-index:20}
 .card .img{display:block;margin:10px 0 12px}
 .card .img img{width:100%;aspect-ratio:2/1;object-fit:contain}
 .card h3{font-size:19px;font-weight:700}
-.card h3 .clr{font-weight:600;color:var(--muted)}
+.card .clr{font-size:15px;font-weight:600;color:var(--muted);margin-top:2px}
+.price-note{display:block;font-size:12px;color:var(--muted);margin-top:8px}
 .specs{font-size:14px;color:var(--muted);margin:6px 0 10px}
-.hl{background:var(--tint);border-radius:6px;font-size:13px;font-weight:700;padding:5px 8px;align-self:flex-start;margin-bottom:10px}
-.buy{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-top:8px}
+.buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px}
 .old{font-size:13px;color:var(--muted);text-decoration:line-through;display:block}
 .price{font-size:20px;font-weight:800}
-.buy .btn{height:44px;padding:0 16px;font-size:14px}
+.buy .btn{height:44px;padding:0 16px;font-size:14px;white-space:nowrap}
 .empty{display:none;padding:28px;background:var(--bg);border-radius:12px;text-align:center}
 
 /* for whom + faq */
@@ -217,7 +217,7 @@ footer{padding:28px 0;font-size:13px;color:var(--muted)}
     </nav>
   </div>
 </header>
-<div class="promobar"><b>BLACK WEEKS:</b> DARMOWA DOSTAWA Z GLS | OPRAWKI ZA 29,99 ZŁ | SOCZEWKI 50% TANIEJ | PŁYNY I KROPLE 30% TANIEJ</div>
+<div class="promobar"><b>BLACK WEEKS:</b> DARMOWA DOSTAWA Z GLS</div>
 
 <section class="hero">
   <div class="wrap">
@@ -226,7 +226,7 @@ footer{padding:28px 0;font-size:13px;color:var(--muted)}
       <div>
         <div class="eyebrow">Nowa kolekcja Max&amp;Joe</div>
         <h1>Wreszcie okulary, które pasują</h1>
-        <p class="lead">Oprawki w większym rozmiarze dla mężczyzn: szersze szkła, dłuższe zauszniki, bez ucisku w skroniach. Od 89,70&nbsp;zł.</p>
+        <p class="lead">Oprawki w większym rozmiarze dla mężczyzn: szersze szkła, dłuższe zauszniki, bez ucisku w skroniach. Oprawka za 89,70&nbsp;zł, szkła korekcyjne dobierasz przy zakupie.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#modele">ZOBACZ MODELE</a>
           <a class="btn btn-ghost" href="#rozmiar">Sprawdź swój rozmiar</a>
@@ -285,14 +285,13 @@ footer{padding:28px 0;font-size:13px;color:var(--muted)}
       <img src="fit.jpg" width="900" height="900" loading="lazy" alt="Mężczyzna z szeroką twarzą w dobrze dopasowanej prostokątnej oprawce">
       <span class="pin p1">1</span><span class="pin p2">2</span><span class="pin p3">3</span>
     </figure>
-    </div>
   </div>
 </section>
 
 <section class="models" id="modele">
   <div class="wrap">
     <h2>Modele Max&amp;Joe w większym rozmiarze</h2>
-    <p class="sub">14 oprawek w 11 modelach, szkło od 55 do 57 mm. Każdy możesz przymierzyć w wirtualnej przymierzalni.</p>
+    <p class="sub">14 oprawek w 11 modelach, szkło od 55 do 57 mm. Każdy przymierzysz online: przycisk „Przymierz online” znajdziesz na stronie modelu.</p>
     <div class="filters" role="toolbar" aria-label="Filtry">
       <button class="chip" data-f="mat" data-v="all" aria-pressed="true">Wszystkie</button>
       <button class="chip" data-f="mat" data-v="metal" aria-pressed="false">Metal</button>
@@ -342,25 +341,24 @@ footer{padding:28px 0;font-size:13px;color:var(--muted)}
   </div>
 </section>
 
-<footer><div class="wrap">Projekt landing page – wersja robocza. Ceny i dostępność według kodano.pl.</div></footer>
 
 <script>
 const IMG = id => `https://kodano.pl/media/catalog/product/5/1/${id}_1.jpg`;
 const MODELS = [
-  {name:"1617", color:"C1", id:51350, lens:57, bridge:17, temple:145, mat:"metal", hl:"Największe szkło w kolekcji", url:"https://kodano.pl/maxjoe-1617-c1-57.html", badge:"Duży rozmiar"},
-  {name:"1617", color:"C4", id:51351, lens:57, bridge:17, temple:145, mat:"metal", hl:"Największe szkło w kolekcji", url:"https://kodano.pl/maxjoe-1617-c4-57.html", badge:"Duży rozmiar"},
-  {name:"1618", color:"C3", id:51352, lens:56, bridge:17, temple:145, mat:"metal", url:"https://kodano.pl/maxjoe-1618-c3-56.html", badge:"Duży rozmiar"},
-  {name:"28007", color:"C1", id:51341, lens:56, bridge:17, temple:149, mat:"acetat", hl:"Najdłuższy zausznik: 149 mm", url:"https://kodano.pl/maxjoe-28007-c1-56.html", badge:"Duży rozmiar"},
-  {name:"GP2204", color:"C2", id:51346, lens:56, bridge:17, temple:145, mat:"acetat", url:"https://kodano.pl/maxjoe-gp2204-c2-56.html", badge:"Duży rozmiar"},
-  {name:"GP2220", color:"C1", id:51342, lens:56, bridge:16, temple:145, mat:"acetat", hl:"Węższy mostek: 16 mm", url:"https://kodano.pl/maxjoe-gp2220-c1-56.html", badge:"Duży rozmiar"},
-  {name:"1621", color:"C2", id:51353, lens:55, bridge:17, temple:145, mat:"metal", url:"https://kodano.pl/maxjoe-1621-c2-55.html", badge:"Duży rozmiar"},
-  {name:"28014", color:"C1", id:51340, lens:55, bridge:17, temple:145, mat:"acetat", url:"https://kodano.pl/maxjoe-28014-c1-55.html", badge:"Duży rozmiar"},
-  {name:"28036", color:"C1", id:51338, lens:55, bridge:17, temple:144, mat:"acetat", url:"https://kodano.pl/maxjoe-28036-c1-55.html", badge:"Duży rozmiar"},
-  {name:"28036", color:"C8", id:51339, lens:55, bridge:17, temple:144, mat:"acetat", url:"https://kodano.pl/maxjoe-28036-c8-55.html", badge:"Duży rozmiar"},
-  {name:"GP2209", color:"C5", id:51345, lens:55, bridge:17, temple:145, mat:"acetat", url:"https://kodano.pl/maxjoe-gp2209-c5-55.html", badge:"Duży rozmiar"},
-  {name:"GP2215", color:"C1", id:51343, lens:55, bridge:17, temple:145, mat:"acetat", url:"https://kodano.pl/maxjoe-gp2215-c1-55.html", badge:"Duży rozmiar"},
-  {name:"GP2215", color:"C3", id:51344, lens:55, bridge:17, temple:145, mat:"acetat", url:"https://kodano.pl/maxjoe-gp2215-c3-55.html", badge:"Duży rozmiar"},
-  {name:"RY5612", color:"C1", id:51349, lens:55, bridge:18, temple:145, mat:"acetat", hl:"Szerszy mostek: 18 mm", url:"https://kodano.pl/maxjoe-ry5612-c1-55.html", badge:"Duży rozmiar"},
+  {name:"1617", color:"C1", id:51350, lens:57, bridge:17, temple:145, mat:"metal", hl:"Największe szkło w kolekcji", url:"https://kodano.pl/maxjoe-1617-c1-57.html", colorName:"czarny"},
+  {name:"1617", color:"C4", id:51351, lens:57, bridge:17, temple:145, mat:"metal", hl:"Największe szkło w kolekcji", url:"https://kodano.pl/maxjoe-1617-c4-57.html", colorName:"brązowy"},
+  {name:"1618", color:"C3", id:51352, lens:56, bridge:17, temple:145, mat:"metal", url:"https://kodano.pl/maxjoe-1618-c3-56.html", colorName:"granatowy"},
+  {name:"28007", color:"C1", id:51341, lens:56, bridge:17, temple:149, mat:"acetat", hl:"Najdłuższy zausznik: 149 mm", url:"https://kodano.pl/maxjoe-28007-c1-56.html", colorName:"czarny"},
+  {name:"GP2204", color:"C2", id:51346, lens:56, bridge:17, temple:145, mat:"acetat", url:"https://kodano.pl/maxjoe-gp2204-c2-56.html", colorName:"brązowy transparentny"},
+  {name:"GP2220", color:"C1", id:51342, lens:56, bridge:16, temple:145, mat:"acetat", hl:"Węższy mostek: 16 mm", url:"https://kodano.pl/maxjoe-gp2220-c1-56.html", colorName:"czarny"},
+  {name:"1621", color:"C2", id:51353, lens:55, bridge:17, temple:145, mat:"metal", url:"https://kodano.pl/maxjoe-1621-c2-55.html", colorName:"grafitowy"},
+  {name:"28014", color:"C1", id:51340, lens:55, bridge:17, temple:145, mat:"acetat", url:"https://kodano.pl/maxjoe-28014-c1-55.html", colorName:"czarny"},
+  {name:"28036", color:"C1", id:51338, lens:55, bridge:17, temple:144, mat:"acetat", url:"https://kodano.pl/maxjoe-28036-c1-55.html", colorName:"czarny"},
+  {name:"28036", color:"C8", id:51339, lens:55, bridge:17, temple:144, mat:"acetat", url:"https://kodano.pl/maxjoe-28036-c8-55.html", colorName:"szary transparentny"},
+  {name:"GP2209", color:"C5", id:51345, lens:55, bridge:17, temple:145, mat:"acetat", url:"https://kodano.pl/maxjoe-gp2209-c5-55.html", colorName:"havana"},
+  {name:"GP2215", color:"C1", id:51343, lens:55, bridge:17, temple:145, mat:"acetat", url:"https://kodano.pl/maxjoe-gp2215-c1-55.html", colorName:"czarny"},
+  {name:"GP2215", color:"C3", id:51344, lens:55, bridge:17, temple:145, mat:"acetat", url:"https://kodano.pl/maxjoe-gp2215-c3-55.html", colorName:"grafitowy transparentny"},
+  {name:"RY5612", color:"C1", id:51349, lens:55, bridge:18, temple:145, mat:"acetat", hl:"Szerszy mostek: 18 mm", url:"https://kodano.pl/maxjoe-ry5612-c1-55.html", colorName:"czarny"},
 ];
 const state = {mat:"all", size:"all"};
 const grid = document.getElementById("grid");
@@ -369,15 +367,16 @@ function render(){
   const list = MODELS.filter(m => (state.mat==="all"||m.mat===state.mat) && (state.size==="all"||String(m.lens)===state.size));
   grid.innerHTML = list.map(m => `
     <article class="card">
-      <div class="labels"><span class="lbl lbl-new">Nowy</span><span class="lbl lbl-size">${m.badge}</span></div>
-      <a class="img" href="${m.url}"><img loading="lazy" src="${IMG(m.id)}" alt="Oprawki Max&amp;Joe ${m.name} ${m.color}"></a>
-      <h3>Max&amp;Joe ${m.name} <span class="clr">${m.color}</span></h3>
+      <div class="labels">${m.hl ? `<span class="lbl lbl-size">${m.hl}</span>` : ""}</div>
+      <a class="img" href="${m.url}"><img loading="lazy" src="${IMG(m.id)}" alt="Oprawki Max&amp;Joe ${m.name} ${m.color}, kolor ${m.colorName}"></a>
+      <h3>Max&amp;Joe ${m.name}</h3>
+      <div class="clr">${m.colorName}</div>
       <div class="specs">Szkło ${m.lens} mm · mostek ${m.bridge} mm<br>Zausznik ${m.temple} mm · ${m.mat}</div>
-      ${m.hl ? `<span class="hl">${m.hl}</span>` : ""}
       <div class="buy">
-        <div><span class="price">89,70 zł</span></div>
+        <span class="price">89,70 zł</span>
         <a class="btn btn-primary" href="${m.url}">Zobacz model</a>
       </div>
+      <span class="price-note">Cena za oprawkę, bez szkieł</span>
     </article>`).join("") + (list.length ? `
     <a class="card card-all" href="https://kodano.pl/okulary-korekcyjne/meskie.html?frame_lens_width=55.00-61.00">
       <span class="all-logo">Szkło od 55 mm</span>
