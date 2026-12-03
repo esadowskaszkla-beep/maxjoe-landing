@@ -28,15 +28,34 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.01em}
 .btn-ghost{border-color:var(--text);color:var(--text);background:transparent}
 .btn-ghost:hover{background:var(--text);color:#fff}
 
-/* header */
-header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{font-weight:800;font-size:28px;text-decoration:none;letter-spacing:-.02em}
-.logo span{color:var(--accent)}
-nav.main{display:flex;gap:28px;font-size:15px}
-nav.main a{text-decoration:none}
-nav.main a:hover{color:var(--accent)}
-@media (max-width:820px){nav.main{display:none}}
+/* header – odwzorowanie nagłówka kodano.pl */
+.topbar{background:#212529;color:#fff;font-size:14px}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:44px}
+.topbar button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer;padding:4px 8px;line-height:1}
+.topbar .msg{font-weight:700;text-align:center;flex:1}
+.topbar .msg a{color:#fff;font-weight:400;text-decoration:underline;margin-left:4px}
+header.site{background:#fff;position:relative;z-index:20}
+.hrow{display:flex;align-items:center;gap:28px;height:110px}
+.hlogo img{width:170px;height:auto;display:block}
+.hsep{width:2px;height:28px;background:#212529}
+.pl{font-weight:700;font-size:14px;letter-spacing:.03em;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.pl i{display:inline-block;width:18px;height:10px;background:linear-gradient(#fff 50%,#dc143c 50%);border:1px solid #ddd}
+.hsearch{flex:1;position:relative}
+.hsearch input{width:100%;height:50px;border:1px solid #D3D3D4;border-radius:8px;padding:0 44px 0 14px;font:400 15px "Open Sans",sans-serif;color:var(--text)}
+.hsearch svg{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+.hicons{display:flex;gap:26px}
+.hicons a{display:block;color:#212529}
+.hnav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:6px 0 14px;font-size:15px}
+.hnav a{text-decoration:none;color:#212529;white-space:nowrap}
+.hnav a:hover{color:var(--accent)}
+.hnav .dd::after{content:"";display:inline-block;width:6px;height:6px;border-right:1px solid #6b6660;border-bottom:1px solid #6b6660;transform:rotate(45deg);margin:0 0 3px 7px}
+.hnav .outlet{color:#B00000}
+.hnav .reorder{background:var(--accent);color:#fff;font-weight:700;text-transform:uppercase;border-radius:6px;padding:7px 12px}
+.hnav .reorder:hover{color:#fff;background:var(--accent-dark)}
+.promobar{background:#212529;color:#fff;font-size:14px;text-align:center;padding:8px 16px;letter-spacing:.02em}
+.promobar b{margin-right:6px}
+@media (max-width:1100px){.pl,.hsep{display:none}.hrow{gap:18px}}
+@media (max-width:900px){.hnav{overflow-x:auto;justify-content:flex-start}.hsearch{display:none}.hrow{height:72px;justify-content:space-between}}
 
 /* hero */
 .hero{background:var(--bg);padding:28px 0 64px}
@@ -155,17 +174,42 @@ footer{padding:28px 0;font-size:13px;color:var(--muted)}
 </head>
 <body>
 
-<header class="top">
+<div class="topbar" role="region" aria-label="Komunikaty">
   <div class="wrap">
-    <a class="logo" href="https://kodano.pl/">kodano<span>.</span></a>
-    <nav class="main" aria-label="Główne">
-      <a href="https://kodano.pl/">Soczewki</a>
-      <a href="https://kodano.pl/">Okulary korekcyjne</a>
-      <a href="https://kodano.pl/okulary-przeciwsloneczne.html">Okulary przeciwsłoneczne</a>
-      <a href="https://kodano.pl/">Salony</a>
+    <button type="button" aria-label="Poprzedni komunikat" data-dir="-1">‹</button>
+    <div class="msg" id="tbmsg"></div>
+    <button type="button" aria-label="Następny komunikat" data-dir="1">›</button>
+  </div>
+</div>
+<header class="site">
+  <div class="wrap">
+    <div class="hrow">
+      <a class="hlogo" href="https://kodano.pl/"><img src="https://kodano.pl/media/logo/websites/1/kodanor.png" width="170" height="31" alt="Kodano.pl – soczewki kontaktowe i okulary"></a>
+      <span class="hsep" aria-hidden="true"></span>
+      <span class="pl">100% POLSKA FIRMA <i aria-hidden="true"></i></span>
+      <form class="hsearch" action="https://kodano.pl/catalogsearch/result/" method="get" role="search">
+        <input type="search" name="q" placeholder="Wpisz słowo kluczowe lub produkt" aria-label="Szukaj">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a857c" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </form>
+      <nav class="hicons" aria-label="Konto">
+        <a href="https://kodano.pl/uw.html" aria-label="Umów wizytę"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="5" width="20" height="18" rx="3"/><path d="M3 10h20M8 3v4M18 3v4"/><circle cx="21" cy="22" r="3.2" fill="#fff"/><circle cx="21" cy="21.6" r="1"/></svg></a>
+        <a href="https://kodano.pl/customer/account/" aria-label="Moje konto"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.5"/><path d="M4 24c0-4.5 3.6-8 8-8 1.5 0 2.9.4 4.1 1.1"/><path d="M17 22l2.5 2.5L25 19"/></svg></a>
+        <a href="https://kodano.pl/checkout/cart/" aria-label="Koszyk"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 11h22l-2.5 12h-17z"/><path d="M9 11l5-7 5 7"/><circle cx="14" cy="17" r="1.8"/></svg></a>
+      </nav>
+    </div>
+    <nav class="hnav" aria-label="Główne">
+      <a class="dd" href="https://kodano.pl/soczewki-kontaktowe.html">Soczewki kontaktowe</a>
+      <a class="dd" href="https://kodano.pl/okulary-korekcyjne.html">Okulary korekcyjne</a>
+      <a class="dd" href="https://kodano.pl/okulary-przeciwsloneczne.html">Okulary przeciwsłoneczne</a>
+      <a class="dd" href="https://kodano.pl/brands">Marki</a>
+      <a href="https://kodano.pl/kontrola-wzroku-za-1zl.html">Umów się na kontrolę wzroku</a>
+      <a href="https://kodano.pl/promotions1.html">Promocje</a>
+      <a class="outlet" href="https://kodano.pl/outlet.html">Outlet</a>
+      <a class="reorder" href="https://kodano.pl/sales/order/history/">Ponów zamówienie</a>
     </nav>
   </div>
 </header>
+<div class="promobar"><b>BLACK WEEKS:</b> DARMOWA DOSTAWA Z GLS | OPRAWKI ZA 29,99 ZŁ | SOCZEWKI 50% TANIEJ | PŁYNY I KROPLE 30% TANIEJ</div>
 
 <section class="hero">
   <div class="wrap">
@@ -349,6 +393,11 @@ function calc(){
   }
 }
 lens.addEventListener("input", calc); calc();
+const TB=[["Skontroluj swój wzrok za 1 zł","https://kodano.pl/kontrola-wzroku-za-1zl.html"],["Okulary korekcyjne do 100 zł","https://kodano.pl/okulary-korekcyjne.html"],["Okulary przeciwsłoneczne z polaryzacją od 69,30 zł","https://kodano.pl/okulary-przeciwsloneczne.html"]];
+let tbi=0;const tbEl=document.getElementById("tbmsg");
+function tb(){tbEl.innerHTML=`${TB[tbi][0]} <a href="${TB[tbi][1]}">Sprawdź</a>`}
+document.querySelectorAll(".topbar button").forEach(b=>b.addEventListener("click",()=>{tbi=(tbi+Number(b.dataset.dir)+TB.length)%TB.length;tb()}));
+tb();setInterval(()=>{tbi=(tbi+1)%TB.length;tb()},6000);
 </script>
 </body>
 </html>
