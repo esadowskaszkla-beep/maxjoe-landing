@@ -368,7 +368,7 @@ function render(){
   const list = MODELS.filter(m => (state.mat==="all"||m.mat===state.mat) && (state.size==="all"||String(m.lens)===state.size));
   grid.innerHTML = list.map(m => `
     <article class="card">
-      <div class="labels"><span class="lbl lbl-size">Duży rozmiar</span></div>
+      <div class="labels"><span class="lbl lbl-new">Nowy</span><span class="lbl lbl-size">Duży rozmiar</span></div>
       <a class="img" href="${m.url}"><img loading="lazy" src="${IMG(m.id)}" alt="Oprawki Max&amp;Joe ${m.name} ${m.color}, kolor ${m.colorName}"></a>
       <h3>Max&amp;Joe ${m.name}</h3>
       <div class="clr">${m.colorName}</div>
